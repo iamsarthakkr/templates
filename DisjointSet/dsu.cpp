@@ -3,9 +3,7 @@
 
 class dsu {
   public:
-    explicit dsu(int n) : m_parent(n), m_size(n, 1) {
-        std::iota(m_parent.begin(), m_parent.end(), 0);
-    }
+    explicit dsu(int n) : m_parent(n), m_size(n, 1) { std::iota(m_parent.begin(), m_parent.end(), 0); }
 
     int size(int x) {
         int root = find(x);
@@ -32,9 +30,7 @@ class dsu {
         return true;
     }
 
-    bool connected(int x, int y) {
-        return find(x) == find(y);
-    }
+    bool connected(int x, int y) { return find(x) == find(y); }
 
   private:
     std::vector<int> m_parent;

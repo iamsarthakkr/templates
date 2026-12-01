@@ -1,5 +1,6 @@
 #pragma once
 #include <bits/stdc++.h>
+#include <cassert>
 using namespace std;
 
 namespace mint {
@@ -60,18 +61,25 @@ class ModInt {
         return *this;
     }
 
-    // compound ops with arithmetic types
     template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    ModInt &operator+=(U other) { return *this += ModInt(other); }
+    ModInt &operator+=(U other) {
+        return *this += ModInt(other);
+    }
 
     template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    ModInt &operator-=(U other) { return *this -= ModInt(other); }
+    ModInt &operator-=(U other) {
+        return *this -= ModInt(other);
+    }
 
     template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    ModInt &operator*=(U other) { return *this *= ModInt(other); }
+    ModInt &operator*=(U other) {
+        return *this *= ModInt(other);
+    }
 
     template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    ModInt &operator/=(U other) { return *this /= ModInt(other); }
+    ModInt &operator/=(U other) {
+        return *this /= ModInt(other);
+    }
 
     ModInt &operator++() { return *this += 1; }
     ModInt &operator--() { return *this -= 1; }
@@ -161,16 +169,24 @@ class ModInt {
     friend bool operator!=(const ModInt &a, const ModInt &b) { return a.val != b.val; }
 
     template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    friend bool operator==(const ModInt &a, U b) { return a == ModInt(b); }
+    friend bool operator==(const ModInt &a, U b) {
+        return a == ModInt(b);
+    }
 
     template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    friend bool operator==(U a, const ModInt &b) { return ModInt(a) == b; }
+    friend bool operator==(U a, const ModInt &b) {
+        return ModInt(a) == b;
+    }
 
     template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    friend bool operator!=(const ModInt &a, U b) { return !(a == b); }
+    friend bool operator!=(const ModInt &a, U b) {
+        return !(a == b);
+    }
 
     template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    friend bool operator!=(U a, const ModInt &b) { return !(a == b); }
+    friend bool operator!=(U a, const ModInt &b) {
+        return !(a == b);
+    }
 
     friend bool operator<(const ModInt &a, const ModInt &b) { return a.val < b.val; }
     friend bool operator<=(const ModInt &a, const ModInt &b) { return a.val <= b.val; }
@@ -178,32 +194,46 @@ class ModInt {
     friend bool operator>=(const ModInt &a, const ModInt &b) { return a.val >= b.val; }
 
     template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    friend bool operator<(const ModInt &a, U b) { return a < ModInt(b); }
-
-    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    friend bool operator<(U a, const ModInt &b) { return ModInt(a) < b; }
-
-    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    friend bool operator<=(const ModInt &a, U b) { return a <= ModInt(b); }
-
-    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    friend bool operator<=(U a, const ModInt &b) { return ModInt(a) <= b; }
-
-    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    friend bool operator>(const ModInt &a, U b) { return a > ModInt(b); }
-
-    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    friend bool operator>(U a, const ModInt &b) { return ModInt(a) > b; }
-
-    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    friend bool operator>=(const ModInt &a, U b) { return a >= ModInt(b); }
-
-    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
-    friend bool operator>=(U a, const ModInt &b) { return ModInt(a) >= b; }
-
-    friend std::ostream &operator<<(std::ostream &out, const ModInt &n) {
-        return out << n.val;
+    friend bool operator<(const ModInt &a, U b) {
+        return a < ModInt(b);
     }
+
+    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
+    friend bool operator<(U a, const ModInt &b) {
+        return ModInt(a) < b;
+    }
+
+    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
+    friend bool operator<=(const ModInt &a, U b) {
+        return a <= ModInt(b);
+    }
+
+    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
+    friend bool operator<=(U a, const ModInt &b) {
+        return ModInt(a) <= b;
+    }
+
+    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
+    friend bool operator>(const ModInt &a, U b) {
+        return a > ModInt(b);
+    }
+
+    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
+    friend bool operator>(U a, const ModInt &b) {
+        return ModInt(a) > b;
+    }
+
+    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
+    friend bool operator>=(const ModInt &a, U b) {
+        return a >= ModInt(b);
+    }
+
+    template <typename U, typename std::enable_if<std::is_arithmetic<U>::value, int>::type = 0>
+    friend bool operator>=(U a, const ModInt &b) {
+        return ModInt(a) >= b;
+    }
+
+    friend std::ostream &operator<<(std::ostream &out, const ModInt &n) { return out << n.val; }
 
     friend std::istream &operator>>(std::istream &in, ModInt &n) {
         long long x;
@@ -229,33 +259,9 @@ std::string to_string(const ModInt<VarMod> &number) {
     return std::to_string(number());
 }
 
-/*
-using ModType = int;
-struct VarMod {
-    static ModType value;
-};
-ModType VarMod::value = 1000000007;
-ModType &md = VarMod::value;
-using Mint = ModInt<VarMod>;
-*/
-
 constexpr int md = 1000000007;
 using Mint = ModInt<std::integral_constant<int, md>>;
 
-/*
-static std::vector<Mint> fact(1, Mint(1));
-static std::vector<Mint> inv_fact(1, Mint(1));
-Mint C(int n, int k) {
-    if(k < 0 || k > n) return Mint(0);
-    while((int)fact.size() <= n) {
-        int i = (int)fact.size();
-        fact.emplace_back(fact.back() * i);
-        inv_fact.emplace_back(Mint(1) / fact.back());
-    }
-    return fact[n] * inv_fact[k] * inv_fact[n - k];
 }
-*/
-
-} // namespace mint
 
 using namespace mint;

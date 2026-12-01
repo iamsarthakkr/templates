@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <cassert>
 
 using namespace std;
 
@@ -7,7 +8,9 @@ template <typename Node> class SegtreeImpl {
     explicit SegtreeImpl(int n) { init(n); }
     explicit SegtreeImpl(const vector<Node> &info) : SegtreeImpl((int)info.size()) { build(1, 0, m_size, info); }
     template <typename T>
-    explicit SegtreeImpl(const vector<T> &info) : SegtreeImpl((int)info.size()) { build(1, 0, m_size, info); }
+    explicit SegtreeImpl(const vector<T> &info) : SegtreeImpl((int)info.size()) {
+        build(1, 0, m_size, info);
+    }
 
     int size() const { return m_origSize; }
 
@@ -20,7 +23,9 @@ template <typename Node> class SegtreeImpl {
     Node calc(int l, int r) { return calcImpl(1, 0, m_size, l, r); }
 
     template <class F>
-    void update(int i, F fn) { set(i, fn(get(i))); }
+    void update(int i, F fn) {
+        set(i, fn(get(i)));
+    }
 
     template <typename F> int maxRight(int l, F pred, Node acc = Node::id()) {
         assert(pred(acc));
@@ -106,9 +111,7 @@ template <typename Node> class SegtreeImpl {
     }
 
   private:
-    void recalc(int node) {
-        m_tree[node] = Node::merge(m_tree[node << 1], m_tree[node << 1 | 1]);
-    }
+    void recalc(int node) { m_tree[node] = Node::merge(m_tree[node << 1], m_tree[node << 1 | 1]); }
 
     void init(int n) {
         m_origSize = n;

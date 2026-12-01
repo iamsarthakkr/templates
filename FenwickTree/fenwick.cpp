@@ -25,22 +25,17 @@ class fenwick {
         }
     }
 
-    // add v at index i (0-based)
     void update(int i, T v) {
-        for(int j = i; j < m_size; j = j | (j + 1))
-            m_fenwick[j] += v;
+        for(int j = i; j < m_size; j = j | (j + 1)) m_fenwick[j] += v;
     }
 
-    // prefix sum [0..r]
     T pref(int r) const {
         if(r < 0) return T{};
         T res{};
-        for(int i = r; i >= 0; i = ((i & (i + 1)) - 1))
-            res += m_fenwick[i];
+        for(int i = r; i >= 0; i = ((i & (i + 1)) - 1)) res += m_fenwick[i];
         return res;
     }
 
-    // range sum [l..r]
     T get(int l, int r) const {
         if(l > r) return T{};
         return pref(r) - pref(l - 1);

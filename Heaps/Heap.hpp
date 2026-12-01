@@ -23,18 +23,14 @@ class PriorityQueue : Heap<_Tp, _Container, _Comp> {
     typedef _Comp Comparator;
 
   public:
-    PriorityQueue() {
-        value_compare = Comparator();
-    }
+    PriorityQueue() { value_compare = Comparator(); }
 
   public:
     void insert(Type x) {
         m_h.emplace_back(x);
         shift_up(m_h, (int)m_h.size() - 1);
     }
-    Type top() {
-        return m_h.front();
-    }
+    Type top() { return m_h.front(); }
     Type remove_min() {
         Type min = m_h.front();
         std::swap(m_h.front(), m_h.back());

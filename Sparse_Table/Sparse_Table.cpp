@@ -1,8 +1,6 @@
 #include <bits/stdc++.h>
 
-// For range min
-template <typename T, typename F>
-class sparse_table {
+template <typename T, typename F> class sparse_table {
   public:
     sparse_table(const std::vector<T> &arr, const F &func) : m_size((int)arr.size()), m_log(1), m_func(func) {
         while((1 << m_log) < m_size) m_log++;

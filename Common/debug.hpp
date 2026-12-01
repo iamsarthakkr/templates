@@ -8,26 +8,22 @@
 #include <type_traits>
 
 namespace dbg {
-inline std::string to_string(const bool &b);                                              // boolean
-inline std::string to_string(const char *s);                                              // string literal
-inline std::string to_string(const char &c);                                              // char
-inline std::string to_string(const std::string &str);                                     // strings
-template <typename A, typename B> inline std::string to_string(const std::pair<A, B> &p); // pair
-template <typename T> inline std::string to_string(const std::vector<T> &a);              // vector
-template <size_t t> inline std::string to_string(const std::bitset<t> &a);                // bitset
-template <typename A,
-          typename std::enable_if<
-              !std::is_arithmetic<A>::value &&
-                  !std::is_same<typename std::decay<A>::type, std::string>::value &&
-                  !std::is_same<typename std::decay<A>::type, const char *>::value,
-              int>::type = 0>
-inline std::string to_string(const A &a);                                                  // generic container
-template <typename T, size_t sz> inline std::string to_string(const std::array<T, sz> &a); // array
+inline std::string to_string(const bool &b);
+inline std::string to_string(const char *s);
+inline std::string to_string(const char &c);
+inline std::string to_string(const std::string &str);
+template <typename A, typename B> inline std::string to_string(const std::pair<A, B> &p);
+template <typename T> inline std::string to_string(const std::vector<T> &a);
+template <size_t t> inline std::string to_string(const std::bitset<t> &a);
+template <typename A, typename std::enable_if<!std::is_arithmetic<A>::value &&
+                                                  !std::is_same<typename std::decay<A>::type, std::string>::value &&
+                                                  !std::is_same<typename std::decay<A>::type, const char *>::value,
+                                              int>::type = 0>
+inline std::string to_string(const A &a);
+template <typename T, size_t sz> inline std::string to_string(const std::array<T, sz> &a);
 
 template <typename T,
-          typename std::enable_if<std::is_arithmetic<T>::value &&
-                                      !std::is_same<T, bool>::value,
-                                  int>::type = 0>
+          typename std::enable_if<std::is_arithmetic<T>::value && !std::is_same<T, bool>::value, int>::type = 0>
 inline std::string to_string(const T &x) {
     return std::to_string(x);
 }
@@ -45,13 +41,9 @@ inline std::string to_string(const std::array<T, sz> &a) {
     return res;
 }
 
-inline std::string to_string(const bool &b) {
-    return (b ? "true" : "false");
-}
+inline std::string to_string(const bool &b) { return (b ? "true" : "false"); }
 
-inline std::string to_string(const std::string &str) {
-    return '"' + str + '"';
-}
+inline std::string to_string(const std::string &str) { return '"' + str + '"'; }
 
 inline std::string to_string(const char &c) {
     std::string res = "'";
@@ -60,9 +52,7 @@ inline std::string to_string(const char &c) {
     return res;
 }
 
-inline std::string to_string(const char *s) {
-    return to_string((std::string)s);
-}
+inline std::string to_string(const char *s) { return to_string((std::string)s); }
 
 template <size_t t>
 inline std::string to_string(const std::bitset<t> &a) {
@@ -86,12 +76,10 @@ inline std::string to_string(const std::vector<T> &a) {
     return res;
 }
 
-template <typename A,
-          typename std::enable_if<
-              !std::is_arithmetic<A>::value &&
-                  !std::is_same<typename std::decay<A>::type, std::string>::value &&
-                  !std::is_same<typename std::decay<A>::type, const char *>::value,
-              int>::type>
+template <typename A, typename std::enable_if<!std::is_arithmetic<A>::value &&
+                                                  !std::is_same<typename std::decay<A>::type, std::string>::value &&
+                                                  !std::is_same<typename std::decay<A>::type, const char *>::value,
+                                              int>::type>
 inline std::string to_string(const A &a) {
     std::string res = "{";
     bool first = true;
@@ -112,9 +100,9 @@ inline std::string to_string(const std::pair<A, B> &p) {
 inline std::vector<std::string> vec_splitter(const std::string &s) {
     std::vector<std::string> res;
     std::string cur;
-    int par = 0; // ()
-    int brc = 0; // {}
-    int brk = 0; // []
+    int par = 0;
+    int brc = 0;
+    int brk = 0;
 
     auto trim = [](const std::string &t) -> std::string {
         size_t l = t.find_first_not_of(" \t");
@@ -144,8 +132,7 @@ inline std::vector<std::string> vec_splitter(const std::string &s) {
         }
     }
 
-    if(!cur.empty())
-        res.push_back(trim(cur));
+    if(!cur.empty()) res.push_back(trim(cur));
 
     return res;
 }
@@ -160,6 +147,6 @@ inline void debug_out(const std::vector<std::string> &args, int idx, int LINE_NU
     std::cerr << args[idx] << " = " << to_string(H);
     debug_out(args, idx + 1, LINE_NUM, T...);
 }
-} // namespace dbg
+}
 
 #define debug(...) dbg::debug_out(dbg::vec_splitter(#__VA_ARGS__), 0, __LINE__, __VA_ARGS__)

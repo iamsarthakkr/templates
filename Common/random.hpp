@@ -29,7 +29,6 @@ class Random {
         }
     }
 
-    // next in [0, max]
     template <typename T>
     T next(T max = std::numeric_limits<T>::max()) {
         if constexpr(std::is_same_v<T, bool>) {
@@ -56,7 +55,6 @@ class Random {
   private:
     Engine m_rng;
 };
-} // namespace random_utils
+}
 
 static random_utils::Random Rng;
-// static random_utils::Random Rng(42);

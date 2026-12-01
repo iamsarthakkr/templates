@@ -10,14 +10,14 @@ class poly_hash {
   public:
     poly_hash() : m_hash(1), m_power(1), m_size(0), m_base(0) {}
     explicit poly_hash(const T_iterable &s, Mod base = Mod(31)) { build(s, base); }
-    // hash [l,r) half open
+
     Mod operator()(int l, int r) const {
         assert(l >= 0 && l <= r && r <= (int)m_size);
         Mod r_hash = m_hash[r], l_hash = m_hash[l];
         return r_hash - l_hash * m_power[r - l];
     }
     Mod operator()() const { return m_hash.back(); }
-    // hash of length len
+
     Mod operator()(int len) const {
         assert(0 <= len && len <= (int)m_size);
         return m_hash[len];
@@ -70,11 +70,8 @@ class multi_hash {
 
   public:
     multi_hash() = delete;
-    explicit multi_hash(const T_Iterable &s) {
-        build(s);
-    }
+    explicit multi_hash(const T_Iterable &s) { build(s); }
 
-    // hash [l,r) half open
     poly<Mod> operator()(int l, int r) const {
         assert(l >= 0 && l <= r && r <= (int)m_size);
         std::array<Mod, N> ret;
@@ -90,7 +87,7 @@ class multi_hash {
         }
         return ret;
     }
-    // hash of length len
+
     poly<Mod> operator()(int len) const {
         assert(0 <= len && len <= (int)m_size);
         std::array<Mod, N> ret;
@@ -127,4 +124,4 @@ class multi_hash {
   private:
     static constexpr int s_bases[10] = {31, 37, 53, 59, 61, 73, 97, 101, 131, 137};
 };
-} // namespace hashing
+}

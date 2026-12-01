@@ -3,16 +3,12 @@
 
 namespace packs {
 
-// ---- Tags ----
-
-// Null Tag
 struct NullTag {
     static constexpr NullTag id() noexcept { return {}; }
     static constexpr NullTag combine(const NullTag &, const NullTag &) noexcept { return {}; }
     friend constexpr bool operator==(const NullTag &, const NullTag &) noexcept { return true; }
 };
 
-// Add to range
 template <typename T>
 struct AddTag {
     T add{};
@@ -20,14 +16,13 @@ struct AddTag {
     explicit constexpr AddTag(const T &val) noexcept : add(val) {}
 
     static constexpr AddTag id() noexcept { return AddTag(); }
-    // top ∘ bottom  (apply bottom first, then top)
+
     static constexpr AddTag combine(const AddTag &top, const AddTag &bottom) noexcept {
         return AddTag{top.add + bottom.add};
     }
     friend constexpr bool operator==(const AddTag &a, const AddTag &b) noexcept { return a.add == b.add; }
 };
 
-// Assign value to range
 template <typename T>
 struct AssignTag {
     T assign{};
@@ -37,7 +32,7 @@ struct AssignTag {
     explicit constexpr AssignTag(const T &val) noexcept : assign(val), has(true) {}
 
     static constexpr AssignTag id() noexcept { return AssignTag(); }
-    // top ∘ bottom
+
     static constexpr AssignTag combine(const AssignTag &top, const AssignTag &bottom) noexcept {
         return top.has ? top : bottom;
     }
@@ -45,13 +40,9 @@ struct AssignTag {
         return a.has == b.has && (!a.has || a.assign == b.assign);
     }
 
-    // optional ergonomic helper
     static constexpr AssignTag set(const T &x) noexcept { return AssignTag(x); }
 };
 
-// ---- Unified Nodes ----
-
-// Sum over range
 template <typename T>
 struct SumNode {
     T sum;
@@ -59,12 +50,9 @@ struct SumNode {
     explicit constexpr SumNode(const T &v) noexcept : sum(v) {}
 
     static constexpr SumNode id() noexcept { return SumNode(T(0)); }
-    static constexpr SumNode merge(const SumNode &a, const SumNode &b) noexcept {
-        return SumNode(a.sum + b.sum);
-    }
+    static constexpr SumNode merge(const SumNode &a, const SumNode &b) noexcept { return SumNode(a.sum + b.sum); }
 
-    // Lazy hooks
-    constexpr void apply(const NullTag &, int /*len*/) noexcept {}
+    constexpr void apply(const NullTag &, int) noexcept {}
     template <typename U> constexpr void apply(const AddTag<U> &tag, int len) noexcept {
         sum += static_cast<T>(tag.add) * static_cast<T>(len);
     }
@@ -73,7 +61,6 @@ struct SumNode {
     }
 };
 
-// Max over range
 template <typename T>
 struct MaxNode {
     T mx;
@@ -92,7 +79,6 @@ struct MaxNode {
     }
 };
 
-// Min over range
 template <typename T>
 struct MinNode {
     T mn;
@@ -111,7 +97,6 @@ struct MinNode {
     }
 };
 
-// Min over range and count
 template <typename T>
 struct MinCountNode {
     T mn;
@@ -133,14 +118,21 @@ struct MinCountNode {
     }
 };
 
-// ---- debugging ----
 template <typename T>
-inline std::ostream &operator<<(std::ostream &os, const SumNode<T> &n) { return os << "{sum=" << n.sum << "}"; }
+inline std::ostream &operator<<(std::ostream &os, const SumNode<T> &n) {
+    return os << "{sum=" << n.sum << "}";
+}
 template <typename T>
-inline std::ostream &operator<<(std::ostream &os, const MaxNode<T> &n) { return os << "{mx=" << n.mx << "}"; }
+inline std::ostream &operator<<(std::ostream &os, const MaxNode<T> &n) {
+    return os << "{mx=" << n.mx << "}";
+}
 template <typename T>
-inline std::ostream &operator<<(std::ostream &os, const MinNode<T> &n) { return os << "{mn=" << n.mn << "}"; }
+inline std::ostream &operator<<(std::ostream &os, const MinNode<T> &n) {
+    return os << "{mn=" << n.mn << "}";
+}
 template <typename T>
-inline std::ostream &operator<<(std::ostream &os, const MinCountNode<T> &n) { return os << "{mn=" << n.mn << ", cnt=" << n.cnt << "}"; }
+inline std::ostream &operator<<(std::ostream &os, const MinCountNode<T> &n) {
+    return os << "{mn=" << n.mn << ", cnt=" << n.cnt << "}";
+}
 
-} // namespace packs
+}

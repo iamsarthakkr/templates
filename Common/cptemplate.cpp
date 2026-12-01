@@ -1,14 +1,7 @@
 #include <bits/stdc++.h>
-
-/*
-#include <ext/pb_ds/assoc_container.hpp>
-#include <ext/pb_ds/tree_policy.hpp>template
-*/
+#include <cassert>
 
 using namespace std;
-// using namespace __gnu_pbds;
-
-// typedef tree<int, null_type, less<int>, rb_tree_tag, tree_order_statistics_node_update> ordered_set;
 
 typedef long long ll;
 typedef unsigned long long ull;
@@ -36,7 +29,7 @@ typedef vector<pll> vpll;
 #define len(a) (int)(a).size()
 
 #ifdef SARTHAK_LOCAL
-#include "/Users/sarthakkumar/work/Cpp/Templates/Common/debug.hpp"
+#include "debug.hpp"
 #else
 #define debug(...) ((void)0)
 #endif
@@ -45,10 +38,9 @@ template <typename T> inline T sq(const T &x) { return x * x; }
 template <typename T> inline bool cmin(T &a, const T &b) { return b < a ? a = b, true : false; }
 template <typename T> inline bool cmax(T &a, const T &b) { return b > a ? a = b, true : false; }
 
-void Main(int tc) {
-}
+void Main(int tc) {}
 
-#define MULTI // comment for single test
+#define MULTI
 
 int main() {
     ios::sync_with_stdio(false);

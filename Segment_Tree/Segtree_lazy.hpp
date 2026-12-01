@@ -1,12 +1,17 @@
 #include <bits/stdc++.h>
+#include <cassert>
 using namespace std;
 
 template <typename Node, typename Tag> class LazySegtreeImpl {
   public:
     explicit LazySegtreeImpl(int n) { init(n); }
-    explicit LazySegtreeImpl(const vector<Node> &info) : LazySegtreeImpl((int)info.size()) { build(1, 0, m_size, info); }
+    explicit LazySegtreeImpl(const vector<Node> &info) : LazySegtreeImpl((int)info.size()) {
+        build(1, 0, m_size, info);
+    }
     template <typename T>
-    explicit LazySegtreeImpl(const vector<T> &info) : LazySegtreeImpl((int)info.size()) { build(1, 0, m_size, info); }
+    explicit LazySegtreeImpl(const vector<T> &info) : LazySegtreeImpl((int)info.size()) {
+        build(1, 0, m_size, info);
+    }
 
     int size() const { return m_origSize; }
 
@@ -79,7 +84,9 @@ template <typename Node, typename Tag> class LazySegtreeImpl {
     }
 
     void applyImpl(int node, int lx, int rx, int l, int r, const Tag &tag) {
-        if(rx <= l || r <= lx) { return; }
+        if(rx <= l || r <= lx) {
+            return;
+        }
         if(l <= lx && rx <= r) {
             applyTag(node, lx, rx, tag);
             return;
@@ -135,7 +142,9 @@ template <typename Node, typename Tag> class LazySegtreeImpl {
 
   private:
     void propagate(int node, int lx, int rx) {
-        if(rx - lx == 1 || m_lazy[node] == Tag::id()) { return; }
+        if(rx - lx == 1 || m_lazy[node] == Tag::id()) {
+            return;
+        }
         int m = (lx + rx) >> 1;
         applyTag(node << 1, lx, m, m_lazy[node]);
         applyTag(node << 1 | 1, m, rx, m_lazy[node]);

@@ -15,9 +15,9 @@ struct Segtree {
     }
 
     Info calc(int l, int r) {
-        // disjoint
+
         if(r <= leftmost || rightmost <= l) return Info();
-        // covered
+
         if(l <= leftmost && rightmost <= r) return node;
 
         auto s1 = left->calc(l, r), s2 = right->calc(l, r);
@@ -67,12 +67,8 @@ struct Segtree {
 struct Info {
     long long v;
 
-    Info() { // empty element neutral
-        v = 0;
-    }
-    Info(int v) { // single
-        v = v;
-    }
+    Info() { v = 0; }
+    Info(int v) { v = v; }
 
     static Info merge(const Info &a, const Info &b) {
         Info res;
@@ -80,7 +76,5 @@ struct Info {
         return res;
     };
 
-    static void unite(Info &node, const Info &a, const Info &b) {
-        node.v = a.v + b.v;
-    }
+    static void unite(Info &node, const Info &a, const Info &b) { node.v = a.v + b.v; }
 };

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <cassert>
 #include "Heap.hpp"
 using namespace std;
 
@@ -28,13 +29,12 @@ typedef vector<pll> vpll;
 #define sq(x) (x) * (x)
 
 #ifdef SARTHAK_LOCAL
-#include "/Users/sarthakkumar/Work/Cpp/Templates/CP_Templates/debug.cpp"
+#include "debug.hpp"
 #else
 #define debug(...) 69
 #endif
 
 mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
-// mt19937_64 rng(69);
 
 class RNG {
     typedef long long ll;
@@ -68,9 +68,7 @@ RNG Random(rng);
 
 class Timer {
   public:
-    Timer() {
-        m_start = std::chrono::high_resolution_clock::now();
-    }
+    Timer() { m_start = std::chrono::high_resolution_clock::now(); }
     ~Timer() {
         m_end = std::chrono::high_resolution_clock::now();
         m_duration = (m_end - m_start);
@@ -82,7 +80,7 @@ class Timer {
     std::chrono::time_point<std::chrono::high_resolution_clock> m_start, m_end;
     std::chrono::duration<float> m_duration;
 };
-// test operations
+
 void Test1() {
     PriorityQueue<int> h;
     multiset<int> s;
@@ -94,12 +92,12 @@ void Test1() {
             assert(*s.begin() == h.top());
         }
         if(Random.nextInt(100) <= 90 || s.empty()) {
-            // insert
+
             int x = Random.nextInt(1000);
             s.insert(x);
             h.insert(x);
         } else {
-            // remove
+
             int mn = *s.begin();
             s.erase(s.begin());
             int mn_h = h.remove_min();
@@ -120,18 +118,18 @@ void Test2() {
     int sz = 0;
     for(int iter = 0; iter < ops; iter++) {
         if(Random.nextInt(100) <= 70 || sz == 0) {
-            // insert
+
             int x = Random.nextInt(1000);
             operations.emplace_back(0, x);
             sz++;
         } else {
-            // remove
+
             operations.emplace_back(1, 0);
             sz--;
         }
     }
     if(1) {
-        // heap
+
         Timer t;
         cout << "Testing using heap.." << '\n';
         PriorityQueue<int> h;
@@ -145,7 +143,7 @@ void Test2() {
     }
     if(1) {
         Timer t;
-        // sets
+
         cout << "Testing using sets.." << '\n';
         multiset<int> h;
         for(auto &op : operations) {
@@ -158,7 +156,7 @@ void Test2() {
     }
     if(1) {
         Timer t;
-        // priority queue
+
         cout << "Testing using pq.." << '\n';
         priority_queue<int> h;
         for(auto &op : operations) {

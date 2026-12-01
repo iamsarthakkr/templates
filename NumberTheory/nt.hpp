@@ -7,7 +7,6 @@
 namespace nt {
 class Sieve {
   public:
-    // Seive upto N
     static void init(int N = 50000000) {
         if(N <= s_maxN) return;
         s_maxN = N;
@@ -28,9 +27,7 @@ class Sieve {
         }
     }
 
-    static void resize(int N) {
-        init(N);
-    }
+    static void resize(int N) { init(N); }
 
     static const std::vector<int> &primes() { return s_primeList; }
 
@@ -40,8 +37,6 @@ class Sieve {
         return s_isPrime[x];
     }
 
-    // factorization of n using primes up to sqrt(n)
-    // returns vector of {prime, exponent}
     static std::vector<std::pair<int64_t, int64_t>> factors(int64_t n) {
         std::vector<std::pair<int64_t, int64_t>> facts;
         if(n <= 1) return facts;
@@ -62,7 +57,6 @@ class Sieve {
         return facts;
     }
 
-    // divisor of a number in sorted order
     static std::vector<int64_t> divisors(int64_t n) {
         std::vector<int64_t> divs;
         for(int64_t x = 1; x * x <= n; x++) {
@@ -82,9 +76,7 @@ class Sieve {
 };
 
 struct MillerRabin {
-    static int64_t mul_mod(int64_t a, int64_t b, int64_t m) {
-        return (long long)((__int128)a * b % m);
-    }
+    static int64_t mul_mod(int64_t a, int64_t b, int64_t m) { return (long long)((__int128)a * b % m); }
 
     static int64_t pow_mod(int64_t base, int64_t exp, int64_t mod) {
         int64_t res = 1 % mod;
@@ -110,7 +102,6 @@ struct MillerRabin {
     static bool is_prime(int64_t n) {
         if(n < 2) return false;
 
-        // small primes trial
         for(int64_t p : {2, 3, 5, 7, 11, 13, 17, 19, 23}) {
             if(n == p) return true;
             if(n % p == 0) return false;
@@ -123,7 +114,6 @@ struct MillerRabin {
             ++s;
         }
 
-        // deterministic bases for 64-bit integers
         for(int64_t a : {2, 325, 9375, 28178, 450775, 9780504, 1795265022}) {
             if(a % n == 0) continue;
             if(check_composite(n, a, d, s)) return false;
@@ -131,5 +121,5 @@ struct MillerRabin {
         return true;
     }
 };
-} // namespace nt
+}
 using namespace nt;
